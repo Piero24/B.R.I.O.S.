@@ -1,2 +1,2 @@
 bleak==0.21.1
-python-dotenv==1.0.0
+python-dotenv==1.2.2
