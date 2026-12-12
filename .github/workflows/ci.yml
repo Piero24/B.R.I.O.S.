@@ -112,10 +112,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install mypy and dependencies
+      - name: Install dependencies and mypy
         run: |
-          pip install mypy
           pip install -r requirements/ci.txt
+          # Install mypy last so its own dependency floor (pathspec >= 1.0)
+          # is not downgraded by the pinned CI requirements above.
+          pip install mypy
 
       - name: Run mypy type checker
         run: |
