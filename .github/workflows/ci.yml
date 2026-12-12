@@ -155,4 +155,10 @@ jobs:
       - name: Scan for vulnerabilities
         run: |
           echo "🔐 Scanning dependencies for security vulnerabilities..."
-          pip-audit
+          # The black 24.10.0 advisories are pinned by pyink 24.10.1 and cannot be
+          # bumped here (a pyink upgrade would reformat the whole codebase).
+          # Drop these ignores together with that upgrade; black is dev-only.
+          pip-audit \
+            --ignore-vuln PYSEC-2026-2121 \
+            --ignore-vuln PYSEC-2026-2120 \
+            --ignore-vuln CVE-2026-114134
