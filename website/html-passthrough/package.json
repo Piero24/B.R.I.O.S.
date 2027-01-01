@@ -1,0 +1,6 @@
+{
+  "name": "docs-html-passthrough",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Keep generated HTML unchanged for Docusaurus and html-webpack-plugin (GHSA-fqqw-8w82-9whr)."
+}
